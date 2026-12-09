@@ -8,7 +8,6 @@ export const products = [
 ].map(([id, category, cents, ...copy]) => ({id, category, cents, name: copy.slice(0, 3), description: copy.slice(3)}));
 
 export const copy = {
-  demo: ['Shop-Demo · Simulierte Bestellung', 'Store demo · Simulated orders', 'Cửa hàng demo · Đơn hàng mô phỏng'],
   search: ['Produkte suchen', 'Search products', 'Tìm sản phẩm'],
   home: ['Startseite', 'Home', 'Trang chủ'],
   shop: ['Alle Produkte', 'All products', 'Tất cả sản phẩm'],
@@ -40,17 +39,17 @@ export const copy = {
   empty: ['Dein Warenkorb ist leer.', 'Your cart is empty.', 'Giỏ hàng đang trống.'],
   summary: ['Bestellübersicht', 'Order summary', 'Tóm tắt đơn hàng'],
   total: ['Gesamtbetrag', 'Total', 'Tổng cộng'],
-  checkout: ['Zur Demo-Kasse', 'Demo checkout', 'Thanh toán demo'],
-  submit: ['Demo-Bestellung abschließen', 'Place demo order', 'Đặt đơn mô phỏng'],
-  simulated: ['Dieses Formular dient zur Vorführung. Es werden keine Daten übermittelt und keine Zahlungen ausgelöst.', 'This form is for demonstration. It sends no data and takes no payment.', 'Biểu mẫu dùng để trình diễn. Không gửi dữ liệu hay thu tiền.'],
-  sample: ['Beispieldaten einsetzen', 'Use sample details', 'Dùng thông tin mẫu'],
+  checkout: ["Zur Kasse", "Checkout", "Thanh toán"],
+  submit: ["Abschließen", "Finish checkout", "Hoàn tất"],
+  simulated: ["Deine Angaben bleiben auf diesem Gerät. Es erfolgt keine Zahlung oder Lieferung.", "Your details stay on this device. No payment or delivery will take place.", "Thông tin chỉ nằm trên thiết bị này. Không phát sinh thanh toán hoặc giao hàng."],
+  sample: ["Beispieladresse verwenden", "Use example address", "Dùng địa chỉ mẫu"],
   customer: ['Name', 'Name', 'Họ tên'],
   email: ['E-Mail', 'Email', 'Email'],
   address: ['Straße und Hausnummer', 'Street address', 'Địa chỉ'],
   postal: ['Postleitzahl', 'Postal code', 'Mã bưu chính'],
   city: ['Stadt', 'City', 'Thành phố'],
-  shipping: ['Versand (Demo)', 'Shipping (demo)', 'Vận chuyển (mô phỏng)'],
-  confirmed: ['Demo-Bestellung bestätigt', 'Demo order confirmed', 'Đã xác nhận đơn mô phỏng'],
-  reference: ['Demo-Bestellnummer', 'Demo order number', 'Mã đơn mô phỏng'],
+  shipping: ["Versand", "Shipping", "Phí vận chuyển"],
+  confirmed: ["Übersicht gespeichert", "Order summary saved", "Đã lưu tóm tắt đơn hàng"],
+  reference: ["Referenznummer", "Reference number", "Mã tham chiếu"],
   missing: ['Diese Seite ist nicht verfügbar.', 'This page is unavailable.', 'Trang này không khả dụng.']
 };

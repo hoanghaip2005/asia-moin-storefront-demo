@@ -8,3 +8,43 @@
 @media(max-width:950px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.wrap{width:calc(100% - 28px)}.mast{grid-template-columns:1fr auto;gap:8px;padding-block:8px 12px}.logo img{width:108px;height:45px}.search{grid-column:1/-1;grid-row:2;max-width:none}.actions{gap:7px}.actions select{padding-inline:5px}.cart-label{display:none}.nav .wrap{gap:0 15px}.nav a{font-size:.78rem;padding:10px 0}.hero{grid-template-columns:1fr;margin-top:14px}.hero h1{max-width:12ch;font-size:clamp(3rem,11vw,5.7rem)}.hero-media{min-height:190px;aspect-ratio:1.8}.hero-copy{padding:23px}.category-row{grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 27px;gap:8px}.category{min-height:52px;font-size:.86rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-img{height:144px}.card-body{padding:10px}.card h3{font-size:.9rem}.detail,.columns{grid-template-columns:1fr}.page{padding-top:21px}.line-item{grid-template-columns:58px minmax(0,1fr) auto;gap:9px}.line-item img{width:58px;height:58px}.line-item .price{font-size:.96rem}.section-head .under{font-size:.85rem}}
 @media(max-width:355px){.wrap{width:calc(100% - 20px)}.line-item{grid-template-columns:minmax(0,1fr) auto}.line-item img{display:none}.category{gap:5px}.nav .wrap{gap:0 9px}}
+
+/* A compact market masthead and a single photographic shop window. */
+.mast{padding-block:12px;gap:26px}
+.logo img{width:145px}
+.nav .wrap{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.nav a{flex:none;padding-block:11px}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(285px,26vw,365px);margin:20px 0 30px;border-radius:10px;background:#242924;color:#fff}
+.hero-media{position:absolute;inset:0;z-index:-2;min-height:0;aspect-ratio:auto}
+.hero-media img{object-position:center 53%}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(17,20,15,.94),rgba(17,20,15,.78) 29%,rgba(17,20,15,.14) 67%,transparent)}
+.hero-copy{padding:clamp(24px,4vw,52px);max-width:57%}
+.hero h1{font-size:clamp(3.2rem,5.5vw,5.2rem);line-height:.98;margin-bottom:12px;text-wrap:balance}
+.hero p{font-weight:500;margin-bottom:19px}
+.hero .button{background:#fe3640;color:#231013}
+.grid{gap:20px}
+.card{border:0;border-radius:0}
+.card .product-img{border-radius:8px;padding:17px;background:#f6f5f2}
+.card-body{padding:12px 2px 4px}
+.card h3{font-size:1.04rem;line-height:1.32}
+.plus{border-radius:50%;width:44px;height:44px;background:#fff;border:1px solid #dfd9d5}
+.detail h1,.columns h2{line-height:1.12}
+.form{grid-template-columns:repeat(2,minmax(0,1fr))}
+.form>*{grid-column:1/-1}
+.form label:has(#postal),.form label:has(#city){grid-column:auto}
+.form input{width:100%}
+.checkout-note{margin:4px 0 0}
+@media(max-width:700px){
+.mast{padding-block:7px 10px;gap:6px}
+.logo img{width:112px}
+.nav .wrap{gap:16px}
+.hero{min-height:260px;margin:13px 0 24px}
+.hero-copy{padding:20px;max-width:79%}
+.hero h1{font-size:clamp(2.6rem,9vw,3.7rem);max-width:11ch}
+.hero p{font-size:.88rem;max-width:25ch}
+.hero-media img{object-position:64% center}
+.hero:before{background:linear-gradient(90deg,rgba(17,20,15,.93),rgba(17,20,15,.68) 52%,rgba(17,20,15,.08))}
+.grid{gap:12px}
+.card-body{padding:9px 1px}
+.card h3{font-size:.92rem}
+}

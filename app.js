@@ -74,8 +74,8 @@ function go(url) {
 
 function showHeader(path, params) {
   document.documentElement.lang = language;
-  document.querySelector('#banner').textContent = t('demo');
-  const nav = [['#/', 'home'], ['#/shop', 'shop'], ...categories.map(category => [catalogUrl({category}), category])];
+
+  const nav = [['#/shop', 'shop'], ...categories.map(category => [catalogUrl({category}), category])];
   header.innerHTML = `
     <div class="wrap mast">
       <a href="#/" class="logo"><img src="assets/logo.png" alt="Asia Moin" width="132" height="52"></a>
@@ -94,7 +94,7 @@ function showHeader(path, params) {
       const active = key === 'home' ? path === '/' : path === '/shop' && (params.get('category') || 'shop') === key;
       return '<a href="' + url + '"' + (active ? ' aria-current="page"' : '') + '>' + t(key) + '</a>';
     }).join('')}</div></nav>`;
-  document.querySelector('footer').innerHTML = '<div class="wrap"><strong>Asia Moin</strong><p class="muted">' + t('demo') + '</p></div>';
+  document.querySelector('footer').innerHTML = '<div class="wrap"><strong>Asia Moin</strong><p class="muted">' + link('#/shop', t('shop'), 'under') + '</p></div>';
 }
 
 function cards(list) {
@@ -116,7 +116,6 @@ function home() {
     <section class="hero"><div class="hero-copy"><h1>${t('hero')}</h1><p>${t('intro')}</p>${link('#/shop', t('browse'))}</div>
       <div class="hero-media"><img src="assets/hero.jpg" alt="" fetchpriority="high"></div>
     </section>
-    <nav class="category-row" aria-label="${t('category')}">${categories.map(category => '<a class="category" href="' + catalogUrl({category}) + '">' + icon(category) + t(category) + '</a>').join('')}</nav>
     <section><div class="section-head"><h2>${t('featured')}</h2>${link('#/shop', t('shop'), 'under')}</div>${cards(products.slice(0, 4))}</section>
   </div>`;
 }
@@ -187,15 +186,15 @@ function cartPage() {
 }
 
 const fields = [['customer', 'text'], ['email', 'email'], ['address', 'text'], ['postal', 'text'], ['city', 'text']];
-const sample = ['Alex Demo', 'alex@example.com', 'Musterstraße 12', '20095', 'Hamburg'];
+const sample = ['Alex Nguyen', 'alex@example.com', 'Musterstraße 12', '20095', 'Hamburg'];
 
 function checkoutPage() {
   if (!count()) return cartPage();
   return `<div class="wrap page">${link('#/cart', '‹ ' + t('cart'), 'crumb under')}<h1>${t('checkout')}</h1>
     <div class="columns"><form id="checkout" class="form" autocomplete="off">
-      <p class="notice">${t('simulated')}</p><button type="button" class="button line" data-sample>${t('sample')}</button>
+      <button type="button" class="button line" data-sample>${t('sample')}</button>
       ${fields.map(([key, type]) => '<label>' + t(key) + '<input required maxlength="140" type="' + type + '" id="' + key + '"></label>').join('')}
-      <button class="button red">${t('submit')}</button>
+      <p class="muted checkout-note">${t('simulated')}</p><button class="button red">${t('submit')}</button>
     </form>${summary(true)}</div></div>`;
 }
 
